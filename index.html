@@ -3,33 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HD Stitcher 1080p — Siap WA & TikTok</title>
+  <title>HD Stitcher V2 — 1080p / 2K / 4K CAS</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #0d0f14; color: #f1f5f9; padding: 16px; padding-bottom: 48px; max-width: 520px; margin: 0 auto; }
-    h1 { font-size: 1.35rem; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px; }
-    .sub { font-size: 0.82rem; color: #94a3b8; margin-bottom: 16px; }
-    .alert { background: #450a0a; border: 1px solid #ef4444; color: #fecaca; padding: 12px; border-radius: 12px; font-size: 0.85rem; margin-bottom: 14px; display: none; line-height: 1.45; }
-    .card { background: #161922; border: 1px solid #262b38; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
-    .card-title { font-size: 0.92rem; font-weight: 700; color: #e2e8f0; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    body { background: #0b0d12; color: #f1f5f9; padding: 16px; padding-bottom: 52px; max-width: 520px; margin: 0 auto; }
+    .head-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    h1 { font-size: 1.35rem; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .ver-pill { font-size: 0.72rem; font-weight: 800; background: #2e1065; color: #e879f9; border: 1px solid #7e22ce; padding: 3px 9px; border-radius: 99px; }
+    .sub { font-size: 0.8rem; color: #94a3b8; margin-bottom: 16px; line-height: 1.4; }
+    .alert { background: #450a0a; border: 1px solid #ef4444; color: #fecaca; padding: 12px; border-radius: 12px; font-size: 0.84rem; margin-bottom: 14px; display: none; line-height: 1.45; }
+    .warn-box { background: #2a1d06; border: 1px solid #d97706; color: #fde68a; padding: 10px 12px; border-radius: 10px; font-size: 0.76rem; margin-top: 10px; display: none; line-height: 1.4; }
+    .card { background: #141821; border: 1px solid #252b3b; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .card-title { font-size: 0.9rem; font-weight: 700; color: #e2e8f0; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
     .badge { font-size: 0.72rem; background: #1e293b; color: #38bdf8; padding: 3px 8px; border-radius: 99px; font-weight: 600; }
-    input[type="file"] { width: 100%; background: #0d0f14; border: 1px dashed #334155; padding: 10px; border-radius: 10px; color: #cbd5e1; font-size: 0.82rem; margin-bottom: 10px; }
+    input[type="file"] { width: 100%; background: #0b0d12; border: 1px dashed #334155; padding: 10px; border-radius: 10px; color: #cbd5e1; font-size: 0.82rem; margin-bottom: 10px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: block; font-size: 0.78rem; color: #94a3b8; margin-bottom: 4px; }
-    input[type="number"], select { width: 100%; background: #0d0f14; border: 1px solid #334155; color: #f8fafc; padding: 8px 10px; border-radius: 8px; font-size: 0.88rem; }
+    label { display: block; font-size: 0.77rem; color: #94a3b8; margin-bottom: 4px; }
+    input[type="number"], select { width: 100%; background: #0b0d12; border: 1px solid #334155; color: #f8fafc; padding: 9px 10px; border-radius: 8px; font-size: 0.85rem; }
     .info-txt { font-size: 0.75rem; color: #64748b; margin-top: 6px; }
-    .slider-wrap { margin-bottom: 10px; }
+    .slider-wrap { margin-bottom: 11px; }
     .slider-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 4px; }
     input[type="range"] { width: 100%; accent-color: #38bdf8; }
     .preview-box { display: flex; flex-direction: column; align-items: center; }
     canvas { width: 100%; max-width: 220px; aspect-ratio: 9/16; background: #000; border-radius: 12px; border: 1px solid #334155; display: block; }
-    .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 0.98rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s; }
-    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #8b5cf6); color: #fff; }
+    .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 0.96rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s; }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #9333ea); color: #fff; }
     .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-success { background: #10b981; color: #052e16; margin-top: 10px; text-decoration: none; display: block; text-align: center; }
     .prog-wrap { margin-top: 12px; display: none; }
-    .prog-bar-bg { width: 100%; height: 10px; background: #0d0f14; border-radius: 99px; overflow: hidden; border: 1px solid #334155; }
-    .prog-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #a855f7); transition: width 0.1s; }
+    .prog-bar-bg { width: 100%; height: 10px; background: #0b0d12; border-radius: 99px; overflow: hidden; border: 1px solid #334155; }
+    .prog-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #c084fc); transition: width 0.1s; }
     .prog-txt { font-size: 0.8rem; color: #94a3b8; margin-top: 6px; text-align: center; }
     .result-box { display: none; text-align: center; }
     .result-box video { width: 100%; max-width: 240px; border-radius: 12px; margin: 8px auto; display: block; border: 1px solid #334155; }
@@ -37,8 +40,11 @@
   </style>
 </head>
 <body>
-  <h1>HD Stitcher 1080p</h1>
-  <p class="sub">Sambung 2 Klip (10s + 5s) • Upscale Tajam • MP4 H.264 Asli (Aman WA & TikTok)</p>
+  <div class="head-row">
+    <h1>HD Stitcher Pro</h1>
+    <span class="ver-pill">V2 • CAS + 4K</span>
+  </div>
+  <p class="sub">Sambung 2 Klip (10s + 5s) • Penajam CAS Anti-Bintik • MP4 H.264 Asli (Siap WA & TikTok)</p>
 
   <div id="envAlert" class="alert"></div>
 
@@ -82,15 +88,28 @@
     <div id="info2" class="info-txt">Kosongkan kalau cuma mau render 1 klip.</div>
   </div>
 
-  <!-- SETTING HD & SHARPEN -->
+  <!-- SETTING RESOLUSI & RACIKAN CAS -->
   <div class="card">
     <div class="card-title">
-      <span>3. Racikan HD & Ketajaman</span>
+      <span>3. Resolusi & Racikan CAS HD</span>
       <span class="badge">WebGL GPU</span>
     </div>
+
+    <div style="margin-bottom: 12px;">
+      <label>Resolusi Output (Vertikal 9:16)</label>
+      <select id="resSel">
+        <option value="1080x1920" selected>1080p Full HD (1080×1920) — Paling Aman WA & TikTok</option>
+        <option value="1440x2560">2K QHD (1440×2560) — Tajam Maksimal & Stabil</option>
+        <option value="2160x3840">4K UHD (2160×3840) — Rata Kanan (Render Berat)</option>
+      </select>
+      <div id="warn4k" class="warn-box">
+        ⚡ <b>Info Mode 4K:</b> Render lebih lama 3–4× lipat dan file jadi jumbo. Pastikan jangan pindah aplikasi / matikan layar HP selama proses render. Kalau chip HP menolak 4K vertikal, turunkan ke <b>2K QHD</b>.
+      </div>
+    </div>
+
     <div class="slider-wrap">
-      <div class="slider-head"><span>Pertajam (HD Sharpen)</span><span id="valSharpen">35%</span></div>
-      <input type="range" id="sharpen" min="0" max="1" step="0.05" value="0.35" />
+      <div class="slider-head"><span>Pertajam CAS (Halus di Kulit, Tajam di Baju)</span><span id="valSharpen">55%</span></div>
+      <input type="range" id="sharpen" min="0" max="1" step="0.05" value="0.55" />
     </div>
     <div class="slider-wrap">
       <div class="slider-head"><span>Kontras</span><span id="valContrast">1.06</span></div>
@@ -109,16 +128,18 @@
       <div>
         <label>Frame Rate (FPS)</label>
         <select id="fpsSel">
-          <option value="30" selected>30 FPS (Cepat & Aman WA)</option>
-          <option value="60">60 FPS (Super Smooth)</option>
+          <option value="30" selected>30 FPS (Tajam & Cepat)</option>
+          <option value="60">60 FPS (2× Lebih Lama)</option>
         </select>
       </div>
       <div>
         <label>Bitrate Kualitas</label>
         <select id="bitrateSel">
           <option value="10000000">10 Mbps (Ringan WA)</option>
-          <option value="14000000" selected>14 Mbps (HD TikTok)</option>
-          <option value="20000000">20 Mbps (Ultra Tajam)</option>
+          <option value="14000000" selected>14 Mbps (Pas 1080p)</option>
+          <option value="20000000">20 Mbps (Ultra 1080p/2K)</option>
+          <option value="28000000">28 Mbps (Tajam 2K/4K)</option>
+          <option value="40000000">40 Mbps (4K Rata Kanan)</option>
         </select>
       </div>
     </div>
@@ -127,13 +148,13 @@
   <!-- PREVIEW & RENDER -->
   <div class="card preview-box">
     <div class="card-title" style="width:100%;">
-      <span>Preview 1080×1920 (9:16)</span>
+      <span id="prevTitle">Preview 1080×1920</span>
       <span id="totalBadge" class="badge">Total: 0s</span>
     </div>
     <canvas id="glCanvas" width="1080" height="1920"></canvas>
-    <p class="info-txt" style="margin-bottom:12px; text-align:center;">Audio otomatis di-mute (siap pasang sound viral TikTok).</p>
+    <p class="info-txt" style="margin-bottom:12px; text-align:center;">Audio otomatis di-mute biar tinggal tempel sound viral TikTok.</p>
 
-    <button id="renderBtn" class="btn btn-primary" disabled>🚀 Render MP4 HD Sekarang</button>
+    <button id="renderBtn" class="btn btn-primary" disabled>🚀 Render MP4 Sekarang</button>
 
     <div id="progWrap" class="prog-wrap" style="width:100%;">
       <div class="prog-bar-bg"><div id="progBar" class="prog-bar"></div></div>
@@ -146,7 +167,7 @@
     <div class="card-title" style="justify-content:center;">✅ Render Selesai! MP4 H.264 Asli</div>
     <video id="outVideo" controls playsinline></video>
     <div id="outInfo" class="info-txt"></div>
-    <a id="downloadLink" class="btn btn-success" download="tiktok_hd_1080p.mp4">⬇️ Download MP4 (Siap WA & TikTok)</a>
+    <a id="downloadLink" class="btn btn-success" download="konten_hd.mp4">⬇️ Download MP4 (Siap WA & TikTok)</a>
   </div>
 
   <video id="vid1" class="hidden-vid" muted playsinline preload="auto"></video>
@@ -158,13 +179,13 @@
     const envAlert = document.getElementById('envAlert');
     if (!window.isSecureContext || typeof VideoEncoder === 'undefined') {
       envAlert.style.display = 'block';
-      envAlert.innerHTML = '⚠️ <b>Perhatian:</b> Browser tidak mengaktifkan mesin MP4 H.264 (WebCodecs). Pastikan halaman ini dibuka lewat <b>Google Chrome</b> melalui link <b>HTTPS</b> (GitHub Pages / Netlify), bukan dibuka langsung dari file lokal QuickEdit.';
+      envAlert.innerHTML = '⚠️ <b>Perhatian:</b> Browser tidak mengaktifkan mesin MP4 H.264 (WebCodecs). Buka halaman ini lewat <b>Google Chrome</b> melalui link <b>HTTPS</b> GitHub Pages kamu.';
     }
 
     const canvas = document.getElementById('glCanvas');
     const gl = canvas.getContext('webgl', { preserveDrawingBuffer: true, antialias: false });
 
-    // --- SHADER WEBGL (COVER CROP + UNSHARP MASK HD + WARNA) ---
+    // --- SHADER WEBGL V2: COVER CROP + CONTRAST ADAPTIVE SHARPENING (CAS) ---
     const vsSource = `
       attribute vec2 aPos;
       attribute vec2 aTex;
@@ -191,15 +212,23 @@
 
       void main() {
         vec2 uv = mapUV(vTex);
-        vec3 c = texture2D(uTex, uv).rgb;
-        vec3 n = texture2D(uTex, uv + vec2(0.0, uTexel.y)).rgb;
-        vec3 s = texture2D(uTex, uv - vec2(0.0, uTexel.y)).rgb;
-        vec3 e = texture2D(uTex, uv + vec2(uTexel.x, 0.0)).rgb;
-        vec3 w = texture2D(uTex, uv - vec2(uTexel.x, 0.0)).rgb;
+        vec3 e = texture2D(uTex, uv).rgb;
+        vec3 b = texture2D(uTex, uv + vec2(0.0,  uTexel.y)).rgb;
+        vec3 h = texture2D(uTex, uv + vec2(0.0, -uTexel.y)).rgb;
+        vec3 d = texture2D(uTex, uv + vec2(-uTexel.x, 0.0)).rgb;
+        vec3 f = texture2D(uTex, uv + vec2( uTexel.x, 0.0)).rgb;
 
-        vec3 blur = (n + s + e + w) * 0.25;
-        vec3 col = c + (c - blur) * (uSharpen * 2.4);
+        // Contrast Adaptive Sharpening (CAS) — tajamin pinggiran tanpa bikin kulit berbintik/halo
+        vec3 mn = min(min(min(d, e), min(f, b)), h);
+        vec3 mx = max(max(max(d, e), max(f, b)), h);
+        vec3 amp = clamp(min(mn, 1.0 - mx) / max(mx, vec3(0.0001)), 0.0, 1.0);
+        amp = sqrt(amp);
 
+        vec3 w = amp * (-0.21 * uSharpen);
+        vec3 col = ((b + d + f + h) * w + e) / (1.0 + 4.0 * w);
+        col = clamp(col, 0.0, 1.0);
+
+        // Racikan warna halus
         col *= uBright;
         col = (col - 0.5) * uContrast + 0.5;
         float luma = dot(col, vec3(0.299, 0.587, 0.114));
@@ -265,6 +294,10 @@
     const info2 = document.getElementById('info2');
     const totalBadge = document.getElementById('totalBadge');
     const renderBtn = document.getElementById('renderBtn');
+    const resSel = document.getElementById('resSel');
+    const bitrateSel = document.getElementById('bitrateSel');
+    const prevTitle = document.getElementById('prevTitle');
+    const warn4k = document.getElementById('warn4k');
 
     const sharpenIn = document.getElementById('sharpen');
     const contrastIn = document.getElementById('contrast');
@@ -273,6 +306,25 @@
 
     let hasV1 = false, hasV2 = false;
     let url1 = null, url2 = null, outUrl = null;
+    let outWidth = 1080, outHeight = 1920;
+
+    function applyResolution() {
+      const [w, h] = resSel.value.split('x').map(Number);
+      outWidth = w;
+      outHeight = h;
+      canvas.width = w;
+      canvas.height = h;
+      prevTitle.textContent = `Preview ${w}×${h}`;
+      warn4k.style.display = (h >= 3840) ? 'block' : 'none';
+
+      // Auto-rekomendasi bitrate sesuai resolusi (tetap bisa diubah manual)
+      if (h === 1920) bitrateSel.value = '14000000';
+      else if (h === 2560) bitrateSel.value = '20000000';
+      else if (h === 3840) bitrateSel.value = '28000000';
+
+      if (hasV1) drawFrame(vid1);
+    }
+    resSel.addEventListener('change', applyResolution);
 
     function drawFrame(video) {
       if (!video || video.readyState < 2) return;
@@ -290,7 +342,8 @@
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
 
       gl.uniform2f(uScale, sx, sy);
-      gl.uniform2f(uTexel, 1.0 / vw, 1.0 / vh);
+      // Sample langkah presisi berdasarkan resolusi video sumber agar detail asli terangkat
+      gl.uniform2f(uTexel, 0.85 / vw, 0.85 / vh);
       gl.uniform1f(uSharpen, parseFloat(sharpenIn.value));
       gl.uniform1f(uContrast, parseFloat(contrastIn.value));
       gl.uniform1f(uSat, parseFloat(satIn.value));
@@ -367,7 +420,7 @@
           requestAnimationFrame(() => resolve());
         };
         const onSeeked = () => finish();
-        const timer = setTimeout(finish, 1200);
+        const timer = setTimeout(finish, 1400);
         video.addEventListener('seeked', onSeeked, { once: true });
         video.currentTime = safe;
       });
@@ -378,7 +431,16 @@
     }
 
     async function pickH264Config(width, height, fps, bitrate) {
-      const codecs = [
+      // Pilih level H.264 sesuai resolusi biar 1080p kompatibel penuh & 2K/4K kebuka
+      const highResCodecs = [
+        'avc1.640034', // High L5.2 (4K60)
+        'avc1.4D4034', // Main L5.2
+        'avc1.640033', // High L5.1 (4K30 / 2K60)
+        'avc1.4D4033', // Main L5.1
+        'avc1.640032', // High L5.0 (2K30)
+        'avc1.4D4032'  // Main L5.0
+      ];
+      const hdCodecs = [
         'avc1.64002A', // High L4.2 (1080p60)
         'avc1.4D402A', // Main L4.2
         'avc1.42E02A', // Baseline L4.2
@@ -386,6 +448,8 @@
         'avc1.4D4028', // Main L4.0
         'avc1.42E028'  // Baseline L4.0
       ];
+      const codecs = (height > 1920) ? [...highResCodecs, ...hdCodecs] : [...hdCodecs, ...highResCodecs];
+
       for (const accel of ['prefer-hardware', 'no-preference']) {
         for (const codec of codecs) {
           const cfg = {
@@ -399,7 +463,7 @@
           } catch (e) {}
         }
       }
-      throw new Error('Perangkat ini tidak mendukung encoder H.264 di Chrome.');
+      throw new Error(`Chip encoder HP/Chrome tidak mendukung H.264 di resolusi ${width}×${height}. Coba turunkan resolusi ke 2K (1440×2560) atau 1080p.`);
     }
 
     renderBtn.addEventListener('click', async () => {
@@ -412,17 +476,16 @@
       progWrap.style.display = 'block';
       resultBox.style.display = 'none';
       progBar.style.width = '0%';
-      progTxt.textContent = 'Membuka decoder video... (Jangan tutup Chrome)';
+      progTxt.textContent = `Menyiapkan mesin ${outWidth}×${outHeight}... (Jangan tutup Chrome)`;
 
       try {
         await unlockVideo(vid1);
         if (hasV2) await unlockVideo(vid2);
 
         const fps = parseInt(document.getElementById('fpsSel').value, 10);
-        const bitrate = parseInt(document.getElementById('bitrateSel').value, 10);
-        const width = 1080, height = 1920;
+        const bitrate = parseInt(bitrateSel.value, 10);
+        const width = outWidth, height = outHeight;
 
-        // Susun timeline klip
         const segments = [];
         const s1 = Math.max(0, parseFloat(start1.value) || 0);
         const d1 = Math.min(parseFloat(dur1.value) || 10, Math.max(0.1, vid1.duration - s1));
@@ -456,6 +519,7 @@
 
         let globalFrame = 0;
         const tStart = performance.now();
+        const maxQueue = (height >= 3840) ? 3 : 6;
 
         for (let segIdx = 0; segIdx < segments.length; segIdx++) {
           const seg = segments[segIdx];
@@ -477,14 +541,14 @@
             encoder.encode(frame, { keyFrame: isKey });
             frame.close();
 
-            while (encoder.encodeQueueSize > 6) {
-              await new Promise(r => setTimeout(r, 15));
+            while (encoder.encodeQueueSize > maxQueue) {
+              await new Promise(r => setTimeout(r, 18));
             }
 
             globalFrame++;
             const pct = Math.min(99, Math.round((globalFrame / totalFrames) * 100));
             progBar.style.width = pct + '%';
-            progTxt.textContent = `Merender Klip ${segIdx + 1}/${segments.length} • Frame ${globalFrame}/${totalFrames} (${pct}%)`;
+            progTxt.textContent = `Merender ${width}×${height} • Klip ${segIdx + 1}/${segments.length} • ${pct}%`;
           }
         }
 
@@ -499,14 +563,15 @@
 
         const elapsed = ((performance.now() - tStart) / 1000).toFixed(1);
         const sizeMB = (blob.size / (1024 * 1024)).toFixed(2);
+        const tag = height >= 3840 ? '4K' : (height >= 2560 ? '2K' : '1080p');
 
         const outVideo = document.getElementById('outVideo');
         outVideo.src = outUrl;
-        document.getElementById('outInfo').textContent = `1080×1920 • ${totalSec.toFixed(1)} detik • ${fps} FPS • ${sizeMB} MB • Selesai dalam ${elapsed}d`;
+        document.getElementById('outInfo').textContent = `${tag} (${width}×${height}) • ${totalSec.toFixed(1)}s • ${fps} FPS • ${sizeMB} MB • Kelar ${elapsed}d`;
 
         const dl = document.getElementById('downloadLink');
         dl.href = outUrl;
-        dl.download = `konten_hd_${Date.now()}.mp4`;
+        dl.download = `konten_${tag}_${Date.now()}.mp4`;
 
         progBar.style.width = '100%';
         progTxt.textContent = `Beres Bro! (${elapsed} detik)`;
